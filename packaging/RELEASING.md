@@ -18,8 +18,10 @@
    `vVERSION` with a signed tag; pushes to GitHub (`origin`) and Codeberg
    (`codeberg`); attaches the files, the signatures and the public key to
    the release on both; and uploads the deposit for Zenodo and publishes it.
-   At the end it deletes `build/release/` and `build/zenodo/`, once
-   published: nothing of a release is kept here.
+   At the end it copies the source package (`.tar.gz`) and the ZIP to
+   `dist/`, in place of older ones, and deletes `build/release/` and
+   `build/zenodo/`, once published: of a release, only those two are kept
+   here.
    `--dry-run` only shows the commands.
 
 The AppImage (`tools/bundle-appimage.py`) downloads a Python of the

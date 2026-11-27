@@ -7,11 +7,12 @@ AppImages, están en
 
 ## Sin publicar
 
-- Ya no se guarda aquí nada de una versión: `tools/release.py` hace y firma
-  la rueda, el paquete de fuentes, el ZIP, la AppImage y `SHA256SUMS` en
-  `build/release/` (no en `dist/`), y el depósito para Zenodo en
-  `build/zenodo/`, los publica desde allí y al final borra las dos
-  carpetas. `tools/bundle-appimage.py` escribe por omisión en
+- De una versión solo se guardan aquí, en `dist/`, el paquete de fuentes
+  (`.tar.gz`) y el ZIP, el más nuevo de cada uno: `tools/release.py` hace y
+  firma la rueda, el paquete de fuentes, el ZIP, la AppImage y `SHA256SUMS`
+  en `build/release/`, y el depósito para Zenodo en `build/zenodo/`, los
+  publica desde allí, copia esos dos a `dist/` (en lugar de los viejos) y al
+  final borra las dos carpetas. `tools/bundle-appimage.py` escribe por omisión en
   `build/release/`.
 - `tools/zenodo.py`: la descripción del depósito deja fuera la línea que
   lleva a los README en otras lenguas y la sección Screenshots, cuyas

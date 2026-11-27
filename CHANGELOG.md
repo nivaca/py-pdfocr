@@ -7,11 +7,12 @@ and AppImages, are on
 
 ## Unreleased
 
-- Nothing of a release is kept here any more: `tools/release.py` makes and
-  signs the wheel, the source package, the ZIP, the AppImage and
-  `SHA256SUMS` in `build/release/` (not `dist/`), and the deposit for
-  Zenodo in `build/zenodo/`, publishes them from there and deletes both at
-  the end. `tools/bundle-appimage.py` writes to `build/release/` by
+- Of a release, only the source package (`.tar.gz`) and the ZIP are kept
+  here, in `dist/`, the newest of each: `tools/release.py` makes and signs
+  the wheel, the source package, the ZIP, the AppImage and `SHA256SUMS` in
+  `build/release/`, and the deposit for Zenodo in `build/zenodo/`,
+  publishes them from there, copies those two to `dist/` (in place of older
+  ones) and deletes both folders at the end. `tools/bundle-appimage.py` writes to `build/release/` by
   default.
 - `tools/zenodo.py`: the description of the deposit leaves out the line
   that points to the README in other languages and the Screenshots section,

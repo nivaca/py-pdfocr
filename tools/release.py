@@ -46,9 +46,10 @@ En orden, cada paso solo si hace falta:
 9. salvo con --no-zenodo, sube build/zenodo/ a Zenodo y lo publica
    (tools/zenodo.py upload --publish), con un DOI nuevo; con --zenodo-draft
    queda como borrador, para publicarlo a mano;
-10. borra build/release/ y build/zenodo/: las forjas y Zenodo ya tienen lo
-   que contenían, y aquí no se guarda nada de una versión (no hay RPM, y
-   dist/ no se usa).
+10. copia a dist/ el paquete del código (.tar.gz) y el ZIP, en lugar de los
+   de versiones anteriores (no hay RPM: son lo único que se guarda aquí de
+   una versión), y borra build/release/ y build/zenodo/, porque las forjas y
+   Zenodo ya tienen lo demás (el wheel, la AppImage, SHA256SUMS y las firmas).
 
 Antes de hacer nada, muestra las órdenes que va a correr y pregunta; con
 --yes no pregunta, y con --dry-run solo las muestra. Las notas de una versión
@@ -74,12 +75,14 @@ VERSION = tomllib.loads((ROOT / "pyproject.toml").read_text())["project"]["versi
 TAG = f"v{VERSION}"
 TITLE = f"py-pdfocr {VERSION}"
 BRANCH = "main"
-# Lo que se publica se hace y se firma en build/release/, no en dist/: aquí no se guarda nada de una versión
-# una vez publicada (no hay RPM)
+# Lo que se publica se hace y se firma en build/release/, no en dist/: de una versión publicada solo se guardan,
+# en dist/, el paquete del código y el ZIP, la última versión de cada uno (no hay RPM)
 OUT = "build/release"
 WHEEL = f"{OUT}/py_pdfocr-{VERSION}-py3-none-any.whl"
 SDIST = f"{OUT}/py_pdfocr-{VERSION}.tar.gz"
 ZIP = f"{OUT}/py-pdfocr-{VERSION}.zip"
+# The packages kept in dist/, the newest of each kind: (file, pattern of the older ones)
+KEPT = ((SDIST, "py_pdfocr-*.tar.gz"), (ZIP, "py-pdfocr-*.zip"))
 APPIMAGE = f"{OUT}/py-pdfocr-{VERSION}-x86_64.AppImage"
 REMOTES = {"github": "origin", "codeberg": "codeberg"}
 # La clave con que se firma todo lo publicado: la misma en todos los proyectos del autor (la que fija
@@ -309,7 +312,10 @@ class Release:
                                                        else " and publish it"),
                       sys.executable, "tools/zenodo.py", "upload",
                       *([] if self.args.zenodo_draft else ["--publish"]))
-        # Once all is published, nothing of it stays here: the forges and Zenodo have it
+        # Once all is published, only the source package and the ZIP stay here, in dist/; the forges and Zenodo
+        # have the rest
+        self.plan("Keep the source package and the ZIP in dist/, in place of older ones", sys.executable,
+                  "tools/release.py", "--keep-in-dist")
         self.plan("Delete what was published from build/ (the forges and Zenodo have it)", "rm", "-rf", OUT,
                   "build/zenodo")
         self.run_plan()
@@ -338,12 +344,35 @@ def main(argv=None):
                              "published, with the token in $ZENODO_TOKEN or the keyring)")
     parser.add_argument("--zenodo-draft", action="store_true",
                         help="upload it to Zenodo as a draft, not published")
+    parser.add_argument("--keep-in-dist", action="store_true",
+                        help="only copy the source package and the ZIP of build/release/ to dist/, in place of "
+                             "older ones (the release does it at the end)")
     parser.add_argument("-n", "--dry-run", action="store_true", help="only show the commands")
     parser.add_argument("-y", "--yes", action="store_true", help="don't ask before running them")
     args = parser.parse_args(argv)
     if args.notes_file:
         args.notes_file = str(Path(args.notes_file).resolve())
+    if args.keep_in_dist:
+        sys.exit(keep_in_dist())
     Release(args)()
+
+
+def keep_in_dist(root: Path = ROOT) -> int:
+    """Copies the source package and the ZIP of build/release/ to dist/, deleting their older versions there.
+    Copias, no movimientos: la publicación los borra de build/release/ después, con todo lo demás."""
+    dist = root / "dist"
+    dist.mkdir(exist_ok=True)
+    for made, pattern in KEPT:
+        source = root / made
+        if not source.is_file():
+            print(f"release.py: there is no {made}", file=sys.stderr)
+            return 1
+        for old in dist.glob(pattern):
+            if old.name != source.name:
+                old.unlink()
+        shutil.copy2(source, dist / source.name)
+        print(f"Kept {source.name} in dist/")
+    return 0
 
 
 if __name__ == "__main__":
