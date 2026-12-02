@@ -15,9 +15,8 @@
    makes the wheel, the source package, the ZIP of the source and the
    AppImage in `build/release/` (not `dist/`); signs each of them, with `SHA256SUMS` and its
    signature, and checks every signature with only the public key; tags
-   `vVERSION` with a signed tag; pushes to GitHub (`origin`) and Codeberg
-   (`codeberg`); attaches the files, the signatures and the public key to
-   the release on both; and uploads the deposit for Zenodo and publishes it.
+   `vVERSION` with a signed tag; pushes to GitHub (`origin`); attaches the
+   files, the signatures and the public key to the release there; and uploads the deposit for Zenodo and publishes it.
    At the end it copies the source package (`.tar.gz`) and the ZIP to
    `dist/`, in place of older ones, and deletes `build/release/` and
    `build/zenodo/`, once published: of a release, only those two are kept

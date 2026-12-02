@@ -2,11 +2,12 @@
 
 Los cambios de py-pdfocr que importan. Las versiones, con sus wheels, ZIP y
 AppImages, están en
-[Codeberg](https://codeberg.org/nivaca/py-pdfocr/releases) y
 [GitHub](https://github.com/nivaca/py-pdfocr/releases).
 
 ## Sin publicar
 
+- Las versiones se publican solo en GitHub; el repositorio de Codeberg ya
+  no se mantiene al día.
 - De una versión solo se guardan aquí, en `dist/`, el paquete de fuentes
   (`.tar.gz`) y el ZIP, el más nuevo de cada uno: `tools/release.py` hace y
   firma la rueda, el paquete de fuentes, el ZIP, la AppImage y `SHA256SUMS`

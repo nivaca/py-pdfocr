@@ -198,5 +198,5 @@ languages, with `osd` downloaded from tesseract's repository and removed
 again, and with Ctrl+C sent to the whole group of processes in the middle
 of a reading. The installer for Linux was run in a home folder made for the
 test, and the AppImage with an empty environment. It has 22 files of
-Python, around 4,100 lines, and 281 texts of the interface in Spanish, 31
+Python, around 4,200 lines, and 281 texts of the interface in Spanish, 31
 of them argparse's own.

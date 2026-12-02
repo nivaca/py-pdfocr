@@ -2,11 +2,12 @@
 
 All notable changes to py-pdfocr. The releases, with their wheels, ZIPs
 and AppImages, are on
-[Codeberg](https://codeberg.org/nivaca/py-pdfocr/releases) and
 [GitHub](https://github.com/nivaca/py-pdfocr/releases).
 
 ## Unreleased
 
+- Releases are published on GitHub only; the Codeberg repository is no
+  longer kept up to date.
 - Of a release, only the source package (`.tar.gz`) and the ZIP are kept
   here, in `dist/`, the newest of each: `tools/release.py` makes and signs
   the wheel, the source package, the ZIP, the AppImage and `SHA256SUMS` in

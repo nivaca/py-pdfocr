@@ -16,8 +16,11 @@ def test_one_version():
     version = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"]["version"]
     assert py_pdfocr.__version__ == version
     for changelog in ("CHANGELOG.md", "CHANGELOG_es.md"):
-        first = re.search(r"^## (\S+)", (ROOT / changelog).read_text(encoding="utf-8"), flags=re.MULTILINE)
-        assert first and first.group(1) == version, changelog
+        headings = re.findall(r"^## (.+)$", (ROOT / changelog).read_text(encoding="utf-8"), flags=re.MULTILINE)
+        # Una sección "Unreleased" / "Sin publicar" puede ir primero, antes de la versión
+        if headings and headings[0].strip() in ("Unreleased", "Sin publicar"):
+            headings = headings[1:]
+        assert headings and headings[0].split()[0] == version, changelog
     title = (ROOT / "docs" / "DESCRIPCIÓN_es.md").read_text(encoding="utf-8").splitlines()[0]
     assert title == f"# py-pdfocr {version}: descripción"
     for readme in ("README.md", "README_es.md"):

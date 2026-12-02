@@ -22,7 +22,7 @@ py-pdftools tomó después este código y lo adaptó a un modo de su ventana. Gu
 
 ## Implementación
 
-Está escrito en Python 3.14, con PyMuPDF como única biblioteca; tesseract se ejecuta como programa aparte. Son 22 archivos de Python, unas 4100 líneas entre programa, pruebas y herramientas, con 281 textos de la interfaz en español, 31 de ellos propios de argparse.
+Está escrito en Python 3.14, con PyMuPDF como única biblioteca; tesseract se ejecuta como programa aparte. Son 22 archivos de Python, unas 4200 líneas entre programa, pruebas y herramientas, con 281 textos de la interfaz en español, 31 de ellos propios de argparse.
 
 ### La terminal
 
@@ -52,6 +52,6 @@ Funciona en Linux, macOS y Windows, con Python 3.14 o posterior y tesseract; la 
 
 ## Ambiente
 
-Fue desarrollado en Fedora 45 con uv y Python 3.14. El código está en GitHub (`github.com/nivaca/py-pdfocr`) y en Codeberg (`codeberg.org/nivaca/py-pdfocr`), donde también están las versiones publicadas, con la wheel, el paquete fuente, el ZIP y la AppImage, firmados, y la clave pública; cada versión se deposita también en Zenodo. Se instala con los instaladores de `install/`, con la AppImage o con `uv tool install .`; las pruebas se corren con `uv run python tools/test.py`. El software libre que usa, con la licencia de cada uno, está en `docs/TERCEROS_es.md` (en inglés, `docs/THIRD-PARTY.md`).
+Fue desarrollado en Fedora 45 con uv y Python 3.14. El código está en GitHub (`github.com/nivaca/py-pdfocr`), donde también están las versiones publicadas, con la wheel, el paquete fuente, el ZIP y la AppImage, firmados, y la clave pública; cada versión se deposita también en Zenodo. Se instala con los instaladores de `install/`, con la AppImage o con `uv tool install .`; las pruebas se corren con `uv run python tools/test.py`. El software libre que usa, con la licencia de cada uno, está en `docs/TERCEROS_es.md` (en inglés, `docs/THIRD-PARTY.md`).
 
 Los ajustes están en `~/.config/py-pdfocr/config.toml` (en macOS, `~/Library/Application Support/py-pdfocr`; en Windows, `%APPDATA%\py-pdfocr`; la variable `PY_PDFOCR_CONFIG` nombra otra carpeta), y los modelos descargados, en `~/.local/share/py-pdfocr/tessdata` (en Windows, `%LOCALAPPDATA%\py-pdfocr\tessdata`). El contacto del autor es nicolasvaughan@proton.me.
