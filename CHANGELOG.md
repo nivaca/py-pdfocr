@@ -4,7 +4,7 @@ All notable changes to py-pdfocr. The releases, with their wheels, ZIPs
 and AppImages, are on
 [GitHub](https://github.com/nivaca/py-pdfocr/releases).
 
-## Unreleased
+## 1.0.6 — 2026-12-01
 
 - Releases are published on GitHub only; the Codeberg repository is no
   longer kept up to date.
@@ -22,6 +22,11 @@ and AppImages, are on
   (`tools/zenodo.py upload --publish`), instead of leaving a draft;
   `--zenodo-draft` still leaves one. `tools/zenodo.py publish` publishes a
   draft already there (by default the one waiting with the project's title).
+- `tools/bundle-appimage.py`: the test that runs the AppImage after
+  building it calls it by its absolute path, since it runs from another
+  folder, where a relative `--output` path was not found.
+- Spanish documentation: «línea de comandos» for the command line, instead
+  of «línea de órdenes».
 
 ## 1.0.5 — 2026-11-25
 

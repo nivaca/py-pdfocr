@@ -7,7 +7,7 @@ that it can be found, copied and marked. Nicolas Vaughan made it in
 November 2026, as a program for the command line, for the scans of books
 and manuscripts that a PDF viewer shows but cannot search. Its code was
 later adapted and included in py-pdftools, his editor of PDF documents.
-Here I explain how it was made, in six stages.
+Here I explain how it was made, in eight stages.
 
 It is free software, under the GNU General Public License, version 3 or
 later. The PDFs are read, drawn and written by PyMuPDF (GNU AGPL 3); the
@@ -167,10 +167,27 @@ said "Unreleased", and the test that checks the version stopped it before
 anything was built. The tests now run in parallel, each file in a process
 of its own (`tools/test.py`).
 
+8. GitHub only
+--------------
+
+From 1.0.6 the releases are on GitHub only. The repository on Codeberg
+is no longer kept up to date, and `tools/release.py` lost its steps and
+options for Codeberg, with the helper that spoke to Codeberg's API.
+The deposit on Zenodo, which before waited as a draft for me to review
+it, is now published by the release itself, with a new DOI; `--zenodo-draft` still leaves a draft. Its
+description no longer has the line pointing to the README in other
+languages, nor the screenshots, which Zenodo does not show. Nothing of a
+release stays in `dist/` but the source package and the ZIP, the newest of
+each: the rest is made and signed in `build/release/`, published from
+there and deleted. One fix came from the release itself: the test that
+runs the AppImage after building it runs from another folder, so it did
+not find the AppImage when `--output` was a relative path; now it calls it
+by its absolute path.
+
 Testing
 -------
 
-There are 47 tests, run with pytest, each file in a process of its own. Eleven are of the engine: the words of
+There are 52 tests, run with pytest, each file in a process of its own. Eleven are of the engine: the words of
 a page read in other processes, with their place and confidence, and
 written where the picture shows them; the doubtful words, with their
 pictures; the reading stopped; the error of tesseract in the language of
@@ -180,14 +197,15 @@ download, with its failures, without the network. Thirteen are of the
 command line: each command, the outputs, the report with one PDF and with
 several, the protected PDF and its key, and the errors. Two are of the
 interface: every text of the code is in the Spanish file, and none is
-there that the code does not use. One checks that the version is the same
-everywhere it is written. Three are of the signing of a release: every
+there that the code does not use. Three are of the packaging: the version is the same
+everywhere it is written, and `dist/` keeps only the newest source package
+and ZIP. Three are of the signing of a release: every
 file signed and checked with the public key alone, a signature by another
-key refused, and the missing files named. Seventeen are of the deposit for
+key refused, and the missing files named. Twenty are of the deposit for
 Zenodo: the tree of the tag collected and signed, a changed package or a
-tag signed by another key stopping it, the metadata, the README as HTML,
+tag signed by another key stopping it, the metadata, the README as HTML, without the screenshots,
 the token, and the upload against a Zenodo imitated on the machine, as a
-new draft or a new version, stopped by a draft waiting or by fields Zenodo
+new draft or a new version, published or left as a draft, stopped by a draft waiting or by fields Zenodo
 did not keep, and sending nothing in a dry run. The tests run in folders of their own and never
 touch the user's settings or models. Those that read need tesseract with
 English; those that turn pages need the model `osd`, and use the user's if
