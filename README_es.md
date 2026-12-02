@@ -6,7 +6,7 @@ py-pdfocr
 py-pdfocr lee con [tesseract](https://github.com/tesseract-ocr/tesseract)
 el texto de las páginas escaneadas de un PDF y lo escribe en el PDF,
 invisible, bajo las imágenes de las páginas, para que se pueda buscar,
-copiar y marcar. Funciona en la línea de órdenes: lee las páginas de los
+copiar y marcar. Funciona en la línea de comandos: lee las páginas de los
 PDF, hace un PDF de imágenes y lo lee, dice qué páginas son escaneos y
 administra los idiomas de tesseract, con la descarga de sus modelos más
 precisos.
@@ -16,7 +16,7 @@ Su código se adaptó después y se incluyó en
 documentos PDF, donde tiene una ventana propia (véase «py-pdfocr y
 py-pdftools»).
 
-La línea de órdenes está en inglés y en español. Funciona en Linux, macOS y
+La línea de comandos está en inglés y en español. Funciona en Linux, macOS y
 Windows. Esta es la versión 1.0.5.
 
 Soy Nicolas Vaughan (<nicolasvaughan@proton.me>) y lo escribí en 2026. Es
@@ -138,7 +138,7 @@ Ajustes
 -------
 
     $ py-pdfocr settings --languages lat+spa    leer en estos por omisión
-    $ py-pdfocr settings --interface es         la línea de órdenes en español
+    $ py-pdfocr settings --interface es         la línea de comandos en español
     $ py-pdfocr --interface en languages        en inglés, solo esta vez
 
 Se guardan en `~/.config/py-pdfocr/config.toml` (en macOS, en
@@ -165,7 +165,7 @@ Pruebas
 
 Hay 27 pruebas (`uv run pytest`): la lectura de las páginas, con el lugar y
 la confianza de las palabras; las palabras dudosas; las páginas giradas;
-los idiomas y modelos, y su descarga; cada orden de la línea de órdenes;
+los idiomas y modelos, y su descarga; cada orden de la línea de comandos;
 los PDF con contraseña; la interfaz en español, con todos sus textos
 traducidos; y la versión, la misma en todas partes. Las pruebas que leen
 necesitan tesseract con inglés, y las que giran páginas, el modelo `osd`
