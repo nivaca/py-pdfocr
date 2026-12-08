@@ -92,6 +92,11 @@ PUBLIC_KEY = "packaging/RPM-GPG-KEY-py-pdfocr"  # (the public key published with
 SUMS = f"{OUT}/SHA256SUMS"
 
 
+#  Quien firma la etiqueta lleva el correo de la clave, para que
+#  GitHub la muestre como verificada (no cambia el de los commits)
+TAGGER = ("-c", "user.email=nicolasvaughan@proton.me")
+
+
 def zenodo_token() -> bool:
     """Whether tools/zenodo.py finds a Zenodo token, in $ZENODO_TOKEN or
     in the desktop keyring (secret-tool)."""
@@ -222,7 +227,7 @@ class Release:
                                                      check=False).returncode != 0
         if tagged != head or unsigned:
             self.plan("Sign the tag of HEAD (it was not signed)" if unsigned
-                      else "Move the tag to HEAD, signed" if tagged else "Tag HEAD, signed", "git", "tag", "--force",
+                      else "Move the tag to HEAD, signed" if tagged else "Tag HEAD, signed", "git", *TAGGER, "tag", "--force",
                       "--sign", "--local-user", SIGNING_KEY, TAG, "--message", TITLE)
             self.plan("Check the signature of the tag", "git", "tag", "--verify", TAG)
         # El depósito para Zenodo, de la etiqueta (se sube al final)
