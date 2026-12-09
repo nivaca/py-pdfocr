@@ -10,6 +10,11 @@ and AppImages, are on
   nicolasvaughan@proton.me, the address of the signing key, as the
   tagger's, so that GitHub shows the tag as verified; the commits keep
   their own address.
+- The installer for Linux and macOS is now in Python: `install/install.sh`
+  only looks for a Python 3.14 or later (or takes the one of `--python`)
+  and runs `install/install.py` with it, which makes the environment and
+  the link of the command, and removes them with `--uninstall`, as the
+  shell script did.
 
 ## 1.0.6 — 2026-12-01
 

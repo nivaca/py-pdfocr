@@ -58,7 +58,9 @@ first time). On Linux and macOS the command `py-pdfocr` is linked in
 `~/bin` or `~/.local/bin`; on Windows it goes into
 `%LOCALAPPDATA%\py-pdfocr\bin`, which is added to the user's PATH. Nothing
 needs administrator rights, and uninstalling keeps the settings and the
-models downloaded. The installers are tested on the three systems at each
+models downloaded. On Linux and macOS, `install.sh` only looks for a
+Python 3.14 or later (or takes the one given with `--python`) and runs
+`install/install.py` with it, which does the rest. The installers are tested on the three systems at each
 change (`.github/workflows/installers.yml`).
 
 **With [uv](https://docs.astral.sh/uv/)**, from the source:

@@ -10,6 +10,10 @@ AppImages, están en
   nicolasvaughan@proton.me, la dirección de la clave de firma, como la de
   quien etiqueta, para que GitHub la muestre como verificada; los commits
   conservan la suya.
+- El instalador para Linux y macOS está ahora en Python: `install/install.sh`
+  solo busca un Python 3.14 o posterior (o toma el de `--python`) y ejecuta
+  con él `install/install.py`, que hace el entorno y el enlace de la orden,
+  y los quita con `--uninstall`, como lo hacía el guion de shell.
 
 ## 1.0.6 — 2026-12-01
 

@@ -57,8 +57,10 @@ con PyMuPDF (descargado de PyPI, así que la primera vez necesita internet).
 En Linux y macOS la orden `py-pdfocr` se enlaza en `~/bin` o
 `~/.local/bin`; en Windows va a `%LOCALAPPDATA%\py-pdfocr\bin`, que se
 agrega al PATH del usuario. Nada necesita permisos de administrador, y al
-desinstalar se conservan los ajustes y los modelos descargados. Los
-instaladores se prueban en los tres sistemas con cada cambio
+desinstalar se conservan los ajustes y los modelos descargados. En Linux y
+macOS, `install.sh` solo busca un Python 3.14 o posterior (o toma el que
+se le dé con `--python`) y ejecuta con él `install/install.py`, que hace lo
+demás. Los instaladores se prueban en los tres sistemas con cada cambio
 (`.github/workflows/installers.yml`).
 
 **Con [uv](https://docs.astral.sh/uv/)**, desde el código:

@@ -7,7 +7,7 @@ that it can be found, copied and marked. Nicolas Vaughan made it in
 November 2026, as a program for the command line, for the scans of books
 and manuscripts that a PDF viewer shows but cannot search. Its code was
 later adapted and included in py-pdftools, his editor of PDF documents.
-Here I explain how it was made, in eight stages.
+Here I explain how it was made, in nine stages.
 
 It is free software, under the GNU General Public License, version 3 or
 later. The PDFs are read, drawn and written by PyMuPDF (GNU AGPL 3); the
@@ -184,10 +184,34 @@ runs the AppImage after building it runs from another folder, so it did
 not find the AppImage when `--output` was a relative path; now it calls it
 by its absolute path.
 
+9. The installer in Python
+--------------------------
+
+My other projects install from their source with a script in Python, and I
+wanted the same here. Only the search for a Python must stay in the shell,
+because it comes before there is one. So `install/install.sh` is now
+short: it looks for a Python 3.14 or later with venv and pip, in the same
+places and the same order as before (or takes the one given with
+`--python`), says how to get one if there is none, and runs
+`install/install.py` with it, passing on every option as it came.
+`install.py` makes the environment, links the command, says what it finds
+of tesseract, and removes all this with `--uninstall`.
+
+It had to do exactly what the bash script did. I ran both, one after the
+other, in a home folder made for the test, with PyMuPDF taken from a folder
+of wheels instead of PyPI, and compared what each left: the same files,
+modes and links, the same files in the environment, the same output. I did
+it for a first installation, an update, a file or a foreign link already in
+the place of the command, `XDG_DATA_HOME` set, a Python given with
+`--python`, a machine without tesseract, and the uninstallation, with and
+without models downloaded beside the environment. Only `--help` changed,
+now written by argparse; and since `install.py` needs a Python to run,
+`--help` and `--uninstall` now need one too.
+
 Testing
 -------
 
-There are 52 tests, run with pytest, each file in a process of its own. Eleven are of the engine: the words of
+There are 59 tests, run with pytest, each file in a process of its own. Eleven are of the engine: the words of
 a page read in other processes, with their place and confidence, and
 written where the picture shows them; the doubtful words, with their
 pictures; the reading stopped; the error of tesseract in the language of
@@ -206,7 +230,9 @@ Zenodo: the tree of the tag collected and signed, a changed package or a
 tag signed by another key stopping it, the metadata, the README as HTML, without the screenshots,
 the token, and the upload against a Zenodo imitated on the machine, as a
 new draft or a new version, published or left as a draft, stopped by a draft waiting or by fields Zenodo
-did not keep, and sending nothing in a dry run. The tests run in folders of their own and never
+did not keep, and sending nothing in a dry run. Seven are of the installer
+for Linux and macOS: the script that finds a Python, the folders, the link
+of the command, what it says of tesseract, and what it removes. The tests run in folders of their own and never
 touch the user's settings or models. Those that read need tesseract with
 English; those that turn pages need the model `osd`, and use the user's if
 there is one.
@@ -215,6 +241,7 @@ The program was also run by hand on scans made for the purpose, in both
 languages, with `osd` downloaded from tesseract's repository and removed
 again, and with Ctrl+C sent to the whole group of processes in the middle
 of a reading. The installer for Linux was run in a home folder made for the
-test, and the AppImage with an empty environment. It has 22 files of
-Python, around 4,200 lines, and 281 texts of the interface in Spanish, 31
+test, and there compared with the one in bash it replaced (stage 9); the
+AppImage was run with an empty environment. It has 24 files of
+Python, around 4,600 lines, and 281 texts of the interface in Spanish, 31
 of them argparse's own.
