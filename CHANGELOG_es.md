@@ -4,7 +4,7 @@ Los cambios de py-pdfocr que importan. Las versiones, con sus wheels, ZIP y
 AppImages, están en
 [GitHub](https://github.com/nivaca/py-pdfocr/releases).
 
-## Sin publicar
+## 1.0.7 — 2026-12-09
 
 - El guion de publicación (`tools/release.py`) pone la etiqueta con
   nicolasvaughan@proton.me, la dirección de la clave de firma, como la de

@@ -4,7 +4,7 @@ All notable changes to py-pdfocr. The releases, with their wheels, ZIPs
 and AppImages, are on
 [GitHub](https://github.com/nivaca/py-pdfocr/releases).
 
-## Unreleased
+## 1.0.7 — 2026-12-09
 
 - The release script (`tools/release.py`) makes the tag with
   nicolasvaughan@proton.me, the address of the signing key, as the

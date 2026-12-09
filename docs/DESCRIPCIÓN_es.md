@@ -1,4 +1,4 @@
-# py-pdfocr 1.0.6: descripción
+# py-pdfocr 1.0.7: descripción
 
 ## Análisis
 
