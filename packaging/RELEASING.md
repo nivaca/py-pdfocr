@@ -37,7 +37,7 @@ the passphrase when the release signs.
 ## Zenodo
 
 After the tag, `tools/zenodo.py collect` puts in `build/zenodo/` the tree of
-the tag as `py-pdfocr-VERSION-source.tar.gz`, its signature, a signed
+the tag as `py-pdfocr-VERSION-source.zip`, its signature, a signed
 `SHA256SUMS` and the public key, and checks every signature with only that
 key. At the end of the release, `tools/zenodo.py upload` sends it to Zenodo
 as a draft, with the metadata of `.zenodo.json`; if Zenodo already has a

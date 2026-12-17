@@ -4,6 +4,14 @@ Los cambios de py-pdfocr que importan. Las versiones, con sus wheels, ZIP y
 AppImages, están en
 [GitHub](https://github.com/nivaca/py-pdfocr/releases).
 
+## Sin publicar
+
+- El depósito de Zenodo lleva el código de la etiqueta en un `.zip`
+  (`py-pdfocr-VERSIÓN-source.zip`, hecho con `git archive`), con su firma,
+  un `SHA256SUMS` firmado y la clave pública; antes era un `.tar.gz`.
+  `tools/zenodo.py` sigue aceptando un depósito con `.tar.gz`, como los
+  borradores de antes.
+
 ## 1.0.7 — 2026-12-09
 
 - El guion de publicación (`tools/release.py`) pone la etiqueta con
